@@ -1,0 +1,31 @@
+{
+  "name": "travel-erp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Central PostgreSQL API for Travel Agency Manager desktop",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "vitest run",
+    "create-owner": "node scripts/create-owner.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "imapflow": "^1.0.0",
+    "mailparser": "^3.0.0",
+    "nodemailer": "^6.10.1",
+    "pg": "^8.12.0",
+    "socket.io": "^4.8.4",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4",
+    "vitest": "^2.0.0"
+  }
+}
