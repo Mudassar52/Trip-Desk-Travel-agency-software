@@ -1,0 +1,11 @@
+# Trip Desk connection update
+
+1. Back up the existing database and keep the current storage, server address, JWT_SECRET and email encryption configuration. This update adds no migrations. Deploy the backend files to the existing Render service from its linked repository. Use Node 24, npm ci and npm start. If Render uses server/ as its root, place the backend contents there.
+2. Close the old desktop. Extract the complete Win64 ZIP into a new folder. Run Travel Agency Manager.exe with its resources folder alongside. This is an unsigned Windows x64 build. Keep your previous release for rollback.
+3. In Email Settings → Gemini AI, enable both AI email writing and Optional Gemini document scanners. Keep your saved key or enter a valid one privately. Save and test. Choose an available model with image and structured output support. Test a general email draft, an authorized sample scan separately. The Google endpoint is built in.
+4. In Sending Account, test the chosen mailbox. If the service is on Render Free, outbound SMTP ports 25, 465 and 587 are blocked. For Gmail use Gmail API or Gmail via Google Script over HTTPS. For Script follow the in-app setup and keep Receive mail off unless you configure incoming mail separately. For other SMTP providers use a host that permits your provider's SMTP port. See https://render.com/articles/can-i-send-email-over-smtp-from-render
+5. Send a single test message to your own address. Check Sent and the receiving inbox. If confirmation is missing, check the sending mailbox and email history before resending. A server accepting a message does not guarantee inbox delivery.
+
+Desktop requests allow 90 seconds for Gemini writing and extraction and 150 seconds for mail operations. Gemini server calls allow 65 seconds including response download. Temporary request and background poll failures preserve the signed-in session. Server rejection, revocation or changed permissions can still require sign-in.
+
+Verification used simulated Gemini responses, local HTTP requests delayed by 31 seconds, and a local SMTP server. No live office data or external mailbox was used. Windows packaging and archive contents were checked on Linux. Windows launch and production deployment remain unverified.
